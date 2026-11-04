@@ -1945,6 +1945,32 @@ img {
   color: #ffffff;
 }
 
+.footer-linkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin: -0.35rem 0;
+  padding: 0.42rem 0.7rem;
+  border: 1px solid rgba(122, 215, 255, 0.32);
+  border-radius: 999px;
+  color: #e8f8ff !important;
+  background: rgba(51, 198, 255, 0.1);
+  font-weight: 700;
+  text-decoration: none !important;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.footer-linkedin:hover,
+.footer-linkedin:focus-visible {
+  border-color: rgba(122, 215, 255, 0.72);
+  background: rgba(51, 198, 255, 0.18);
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
 .legal-modal-backdrop {
   position: fixed;
   z-index: 100;

@@ -1382,6 +1382,16 @@ export default function App() {
       <footer className="footer">
         <p>AquaCoreControl, application métier de pilotage pour équipements aquatiques.</p>
         <div className="footer-links">
+          <a
+            className="footer-linkedin"
+            href="https://www.linkedin.com/company/aquacorecontrol/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Suivre AquaCoreControl sur LinkedIn (nouvel onglet)"
+          >
+            Suivre AquaCoreControl sur LinkedIn
+            <ArrowRight size={16} aria-hidden="true" />
+          </a>
           <button className="footer-legal-trigger" type="button" onClick={() => openLegalPanel("mentions")}>
             Mentions légales
           </button>
