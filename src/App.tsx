@@ -908,8 +908,10 @@ export default function App() {
               <p className="metric-label">Une origine métier</p>
               <strong>Un outil conçu par et pour les directions de centres aquatiques.</strong>
               <p>
-                Né de problématiques de terrain, AquaCore rassemble les informations aujourd'hui
-                éparpillées entre l'exploitation, les services supports et les outils tiers.
+                Conçu à partir de problématiques de terrain, AquaCoreControl réunit les informations
+                éparpillées entre l'exploitation, les services supports et les outils tiers. Chaque
+                donnée reste rattachée à sa période, à son espace et à son usage afin que les écarts
+                puissent être relus et compris lors des revues d'exploitation.
               </p>
             </div>
 
