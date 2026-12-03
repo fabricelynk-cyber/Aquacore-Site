@@ -12,7 +12,6 @@ import {
   Mail,
   Menu,
   ShieldCheck,
-  Sparkles,
   Users,
   X,
 } from "lucide-react";
@@ -55,11 +54,9 @@ const premiumBand = [
 
 const navigationLinks = [
   { href: "#solution", label: "Solution" },
-  { href: "#pour-vous", label: "Pour vous" },
+  { href: "#fonctionnalites", label: "Fonctionnalités" },
   { href: "#modules", label: "Modules" },
-  { href: "#impact", label: "Impact" },
   { href: "#mise-en-oeuvre", label: "Mise en œuvre" },
-  { href: "#contact", label: "Démo" },
 ];
 
 const trustPoints = [
@@ -569,6 +566,7 @@ export default function App() {
   const [contactSubmitting, setContactSubmitting] = useState(false);
   const [legalPanel, setLegalPanel] = useState<"mentions" | "privacy" | null>(null);
   const legalDialogRef = useRef<HTMLDivElement | null>(null);
+  const mobileNavRef = useRef<HTMLDetailsElement | null>(null);
   const previousFocusedElementRef = useRef<HTMLElement | null>(null);
   const contactFieldDescription = contactError
     ? "contact-channel-hint contact-channel-error"
@@ -686,7 +684,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="site-shell">
+    <div className="site-shell local-design-preview">
       <div className="ambient ambient-left" />
       <div className="ambient ambient-right" />
 
@@ -722,14 +720,29 @@ export default function App() {
           ))}
         </nav>
 
-        <details className="mobile-nav">
+        <details
+          className="mobile-nav"
+          ref={mobileNavRef}
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && mobileNavRef.current?.open) {
+              mobileNavRef.current.open = false;
+              mobileNavRef.current.querySelector("summary")?.focus();
+            }
+          }}
+        >
           <summary>
             <Menu size={17} />
-            Navigation
+            Menu
           </summary>
           <nav aria-label="Navigation mobile">
             {navigationLinks.map((link) => (
-              <a href={link.href} key={link.href}>
+              <a
+                href={link.href}
+                key={link.href}
+                onClick={() => {
+                  if (mobileNavRef.current) mobileNavRef.current.open = false;
+                }}
+              >
                 {link.label}
               </a>
             ))}
@@ -737,12 +750,13 @@ export default function App() {
         </details>
 
         <div className="topbar-actions">
-          <a className="button button-account button-shimmer" href="https://app.aquacorecontrol.fr">
+          <a className="button preview-demo" href="#contact" aria-label="Demander une démonstration">
+            <span className="demo-label-wide">Demander une démo</span>
+            <span className="demo-label-compact">Une démo</span>
+          </a>
+          <a className="button preview-account" href="https://app.aquacorecontrol.fr">
             <LogIn size={17} />
             Mon compte
-          </a>
-          <a className="button button-ghost button-shimmer" href="#contact">
-            Demander une démo
           </a>
         </div>
       </header>
@@ -750,15 +764,11 @@ export default function App() {
       <main>
         <section className="hero section" id="hero">
           <div className="hero-copy">
-            <div className="eyebrow">
-              <Sparkles size={16} />
-              AquaCore, le cockpit métier des équipements aquatiques
-            </div>
-
             <h1>
-              <span>Pilotez l'exploitation de vos équipements aquatiques.</span>
-              <span className="hero-title-accent">Des décisions comparables, du terrain à l'arbitrage.</span>
+              Pilotez l'exploitation de vos équipements aquatiques.
             </h1>
+
+            <p className="hero-lead">Des décisions comparables, du terrain à l'arbitrage.</p>
 
             <p className="hero-text">
               AquaCoreControl est le logiciel de pilotage qui réunit occupation, activité, fluides,
@@ -767,16 +777,13 @@ export default function App() {
             </p>
 
             <div className="hero-actions">
-              <a className="button button-primary button-shimmer" href="#contact">
-                Voir AquaCore dans votre contexte
+              <a className="button preview-demo" href="#contact">
+                Demander une démonstration
                 <ArrowRight size={18} />
               </a>
-              <a className="button button-account button-shimmer" href="https://app.aquacorecontrol.fr">
-                <LogIn size={18} />
-                Accéder à mon compte
-              </a>
-              <a className="button button-secondary button-shimmer" href="#pour-vous">
+              <a className="preview-discover" href="#pour-vous">
                 Découvrir les usages
+                <ArrowRight size={17} />
               </a>
             </div>
 
@@ -788,82 +795,34 @@ export default function App() {
             </div>
           </div>
 
-          <div className="hero-visual" aria-hidden="true">
-            <div className="hero-orbit hero-orbit-a" />
-            <div className="hero-orbit hero-orbit-b" />
-
-            <div
-              className="hero-panel hero-panel-main interactive-surface hero-surface"
-              onMouseMove={setInteractivePointer}
-              onMouseLeave={clearInteractivePointer}
-            >
-              <div className="panel-topline">
-                <span className="panel-chip">Vue consolidée</span>
-                <span className="panel-dot" />
+          <aside className="hero-overview" aria-label="Une lecture commune des données de votre établissement">
+            <h2>Un suivi global,<br />lisible au fil des mois.</h2>
+            <p className="overview-intro">Bassins, publics, charges et activité réunis dans le même environnement.</p>
+            <div className="overview-list">
+              <div className="overview-item">
+                <Users size={24} aria-hidden="true" />
+                <div>
+                  <h3>Fréquentation</h3>
+                  <p>Volumes et publics comparables période après période</p>
+                </div>
               </div>
-
-              <div className="panel-grid">
-                <article
-                  className="metric-card metric-card-wide interactive-surface"
-                  onMouseMove={setInteractivePointer}
-                  onMouseLeave={clearInteractivePointer}
-                >
-                  <div className="metric-label">Cockpit AquaCore</div>
-                  <strong>Un suivi global, lisible au fil des mois</strong>
-                  <p>
-                    Bassins, publics, charges et activité réunis dans le même environnement.
-                  </p>
-                  <div className="metric-signal-row" aria-hidden="true">
-                    <span />
-                    <span />
-                    <span />
-                  </div>
-                </article>
-
-                <article
-                  className="metric-card metric-accent interactive-surface"
-                  onMouseMove={setInteractivePointer}
-                  onMouseLeave={clearInteractivePointer}
-                >
-                  <div className="metric-label">Fréquentation</div>
-                  <strong>Tendances suivies</strong>
-                  <span>Volumes et publics comparables période après période</span>
-                </article>
-
-                <article
-                  className="metric-card interactive-surface"
-                  onMouseMove={setInteractivePointer}
-                  onMouseLeave={clearInteractivePointer}
-                >
-                  <div className="metric-label">Fluides</div>
-                  <strong>Gestion multiple</strong>
-                  <span>Postes fluides standards et personnalisés</span>
-                </article>
-
-                <article
-                  className="metric-card interactive-surface"
-                  onMouseMove={setInteractivePointer}
-                  onMouseLeave={clearInteractivePointer}
-                >
-                  <div className="metric-label">Planning</div>
-                  <strong>Plan d'occupation complet</strong>
-                  <span>Heures et surfaces attribuées quantifiées automatiquement</span>
-                </article>
+              <div className="overview-item">
+                <Droplets size={24} aria-hidden="true" />
+                <div>
+                  <h3>Fluides</h3>
+                  <p>Postes fluides standards et personnalisés</p>
+                </div>
+              </div>
+              <div className="overview-item">
+                <CalendarRange size={24} aria-hidden="true" />
+                <div>
+                  <h3>Planning</h3>
+                  <p>Heures et surfaces attribuées quantifiées automatiquement</p>
+                </div>
               </div>
             </div>
-
-            <div
-              className="hero-panel hero-panel-side interactive-surface hero-surface"
-              onMouseMove={setInteractivePointer}
-              onMouseLeave={clearInteractivePointer}
-            >
-              <img src={aquaCoreSymbol} alt="" />
-              <div>
-                <p className="metric-label">Déploiement souple</p>
-                <strong>Site unique, régie, délégataire ou réseau multisite</strong>
-              </div>
-            </div>
-          </div>
+            <p className="overview-scope"><Building2 size={18} aria-hidden="true" />Site unique, régie, délégataire ou réseau multisite</p>
+          </aside>
         </section>
 
         <section className="premium-band section-reveal" data-reveal style={revealStyle(1)}>
