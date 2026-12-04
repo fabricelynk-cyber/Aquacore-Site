@@ -1,5 +1,25 @@
 # Essai local — accueil et navigation
 
+## Proposition 6 — capacités étendues sans divulgation, 4 décembre
+
+Fabrice demande de signaler l'étendue possible de l'application, puis précise
+explicitement de ne pas présenter les modules : leurs noms et usages ne doivent
+pas être dévoilés dans cette communication. La proposition de catalogue détaillé
+est abandonnée avant toute édition de la page.
+
+Seul le paragraphe d'accueil change : le socle est conservé et la phrase
+« Son périmètre peut s'étendre grâce à des fonctionnalités complémentaires
+adaptées à votre organisation » indique l'évolutivité sans exemple ni liste.
+Le catalogue public préexistant, les autres textes, les fonctions et la
+présentation validée restent inchangés. Cette consigne de non-divulgation doit
+être relue avant toute future proposition éditoriale sur la vitrine.
+
+Dix-neuf tests et compilation réussis ; comparaison exacte du catalogue et
+de toute la partie après accueil. Rendus1440 × 900 et390 × 844 vus, largeur320 px
+mesurée sans débordement. Bouton principal entièrement visible au premier écran
+à1440/390 px (bas environ713/680 px). Aucun ajout de lien ou contenu privé,
+changement de métadonnée, publication, offre ou document contractuel.
+
 ## Proposition 5 — fondu réellement progressif, 4 décembre
 
 Fabrice juge l'apparition trop brutale. Cause confirmée dans le navigateur :

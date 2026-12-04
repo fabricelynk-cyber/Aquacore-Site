@@ -42,6 +42,12 @@ test("La phrase d'appui et les périmètres utiles de l'accueil sont conservés"
   for (const text of ["Des décisions comparables, du terrain à l'arbitrage.", "Volumes et publics comparables période après période", "Postes fluides standards et personnalisés", "Heures et surfaces attribuées quantifiées automatiquement", "Site unique, régie, délégataire ou réseau multisite"])
     assert.ok(after.includes(text), text);
 });
+test("L'accueil précise l'évolutivité sans dévoiler ni modifier le catalogue public", () => {
+  assert.match(after, /Son périmètre peut s'étendre grâce à des fonctionnalités complémentaires adaptées/);
+  assert.equal(between(after, "const modules =", "const capabilities ="), between(before, "const modules =", "const capabilities ="));
+  for (const text of ["occupation, activité, fluides,", "recettes, ressources humaines, budget et agenda", "pour un établissement comme pour un réseau de sites."])
+    assert.ok(after.includes(text), text);
+});
 test("Les styles de l'essai ne changent pas les éléments internes du logo", () => {
   const css = current("src/localDesign.css");
   assert.ok(css.includes(".local-design-preview"));

@@ -793,8 +793,9 @@ export default function App() {
 
             <p className="hero-text">
               AquaCoreControl est le logiciel de pilotage qui réunit occupation, activité, fluides,
-              recettes, ressources humaines, budget et agenda dans un cadre commun — pour un
-              établissement comme pour un réseau de sites.
+              recettes, ressources humaines, budget et agenda dans un même environnement.
+              Son périmètre peut s'étendre grâce à des fonctionnalités complémentaires adaptées
+              à votre organisation, pour un établissement comme pour un réseau de sites.
             </p>
 
             <div className="hero-actions">
