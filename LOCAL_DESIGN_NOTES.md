@@ -1,6 +1,13 @@
 # Essai local — accueil et navigation
 
-## État actuel — publié le 4 décembre 2026
+## Commande du décor allégée — publiée le 4 décembre 2026
+
+Release dd0b7d6-20261204130107 : commande iconique lecture/pause, sans texte
+visible ni fond permanent, cible44 px et libellé accessible. Logique de pause,
+réduction des mouvements et animation du logo inchangées.21 tests et rendu
+bureau/mobile vérifiés. État de référence dans VITRINE_SOURCE_OFFICIELLE.json.
+
+## Publication initiale — 4 décembre 2026
 
 Les propositions validées ci-dessous sont publiées, après accord explicite,
 dans la release df9830d-20261204123922. Les anciennes mentions « non publié »
