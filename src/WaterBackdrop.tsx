@@ -64,6 +64,7 @@ export default function WaterBackdrop() {
         type="button"
         data-water-motion-toggle
         data-motion-enabled={enabled}
+        aria-label={enabled ? "Mettre le décor en pause" : "Animer le décor"}
         onClick={() => {
           if (enabled) setPaused(true);
           else {
@@ -71,10 +72,9 @@ export default function WaterBackdrop() {
             setMotionRequested(true);
           }
         }}
-        title={reduced ? "Le décor est fixe par défaut selon votre préférence. Vous pouvez choisir de l'animer pour cette page." : "Contrôle de l'animation décorative uniquement."}
+        title={enabled ? "Mettre le décor en pause" : reduced ? "Animer le décor — fixe selon votre préférence de réduction des animations" : "Animer le décor"}
       >
-        {enabled ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
-        {enabled ? "Mettre le décor en pause" : "Animer le décor"}
+        {enabled ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
       </button>
     </>
   );

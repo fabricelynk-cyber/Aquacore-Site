@@ -79,6 +79,17 @@ test("La réduction des mouvements et son activation volontaire sont explicites"
   assert.match(css, /animation-play-state: paused !important/);
 });
 
+test("La commande du décor est iconique, nommée et conserve une cible tactile confortable", () => {
+  const component = current("src/WaterBackdrop.tsx"), css = current("src/localDesign.css");
+  assert.match(component, /aria-label=\{enabled \? "Mettre le décor en pause" : "Animer le décor"\}/);
+  const button = component.slice(component.indexOf("<button"), component.indexOf("</button>"));
+  assert.doesNotMatch(button, /\{enabled \? "Mettre le décor en pause" : "Animer le décor"\}\s*$/);
+  assert.match(button, /<Pause size=\{16\} aria-hidden="true"/);
+  assert.match(button, /<Play size=\{16\} aria-hidden="true"/);
+  assert.match(css, /\.water-motion-toggle \{[^}]*width: 44px;[^}]*height: 44px;/);
+  assert.match(css, /\.water-motion-toggle:focus-visible/);
+});
+
 test("Les introductions se répartissent sans changer les textes ni le DOM des sections", () => {
   const css = current("src/localDesign.css");
   assert.match(css, /grid-template-columns: minmax\(0, 1\.14fr\) minmax\(0, \.86fr\)/);
