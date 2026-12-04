@@ -64,3 +64,18 @@ test("La réduction des mouvements et son activation volontaire sont explicites"
   assert.match(component, /!paused/);
   assert.match(css, /animation-play-state: paused !important/);
 });
+
+test("Les introductions se répartissent sans changer les textes ni le DOM des sections", () => {
+  const css = current("src/localDesign.css");
+  assert.match(css, /grid-template-columns: minmax\(0, 1\.14fr\) minmax\(0, \.86fr\)/);
+  assert.match(css, /@media \(max-width: 900px\)/);
+  assert.match(css, /grid-row: auto/);
+});
+
+test("Les mouvements des sections sont finis et réservés au survol sans préférence réduite", () => {
+  const css = current("src/localDesign.css");
+  const sectionStyles = css.slice(css.indexOf("/* Proposition 3"));
+  assert.match(sectionStyles, /@media \(hover: hover\) and \(prefers-reduced-motion: no-preference\)/);
+  assert.match(sectionStyles, /transition-duration: 1800ms/);
+  assert.doesNotMatch(sectionStyles, /infinite|will-change|animation:/);
+});

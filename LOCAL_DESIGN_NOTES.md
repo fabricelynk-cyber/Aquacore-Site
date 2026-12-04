@@ -1,5 +1,30 @@
 # Essai local — accueil et navigation
 
+## Proposition 3 — espaces et continuité de la page, 4 décembre
+
+Fabrice valide une nouvelle proposition locale après avoir signalé le vide à
+droite des titres et le décor limité à l'accueil. Les introductions des sections
+non scindées passent en deux colonnes : titre à gauche, explication existante à
+droite. À 900 px et en dessous, elles reprennent l'ordre vertical du document.
+Le titre « Des informations adaptées à chaque niveau de décision » passe de
+420 px / environ 225 px de haut à environ 624 px / 103 px à 1440 px d'écran.
+
+Trois ponctuations de lignes d'eau accompagnent Pour vous, Modules et Mise en
+œuvre. Sur deux d'entre elles seulement, le décor se décale de 16 px au survol,
+en 1 800 ms, puis revient en 900 ms. Aucun texte ou contrôle ne se déplace.
+Ces transitions finies ne tournent pas en boucle ; elles sont absentes avec
+réduction des mouvements ou sans pointeur de survol. L'accueil et son bouton
+de pause conservent leur comportement. Le logo et sa recomposition ne changent pas.
+
+Douze tests et compilation réussis ; détecteur de structure du CSS modifié
+sans signal. Rendus ordinateur 1440 × 900 et téléphone 390 × 844 vus ; largeur
+320 × 844 mesurée sans débordement des introductions ou de la page. L'ancre
+Pour vous arrive à environ 176 px, sous le bandeau finissant vers 114 px au
+format ordinateur. Quatre captures de neuf images contrôlent entrée et sortie,
+normales et réduites, sans signal automatique. Pas de certification globale de
+performance ou d'accessibilité. Les textes, DOM des sections, formulaire, SEO,
+dépendances et toutes les fonctions restent comparés à la référence inchangée.
+
 ## Proposition 2 — demande du 4 décembre
 
 Le premier essai est jugé trop classique, uniforme et statique par Fabrice.
