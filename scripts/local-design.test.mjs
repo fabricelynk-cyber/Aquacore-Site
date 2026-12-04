@@ -47,3 +47,20 @@ test("Les styles de l'essai ne changent pas les éléments internes du logo", ()
   assert.ok(css.includes(".local-design-preview"));
   assert.doesNotMatch(css, /\.brand-(?:lockup|control|symbol|wordmark|orbit|trademark|cube-reveal)\b/);
 });
+
+test("Le décor reste décoratif et possède des mécanismes explicites de pause", () => {
+  const component = current("src/WaterBackdrop.tsx");
+  assert.match(component, /aria-hidden="true"/);
+  assert.match(component, /data-water-motion-toggle/);
+  assert.match(component, /visibilitychange/);
+  assert.match(component, /IntersectionObserver/);
+  assert.match(component, /observer\?\.disconnect\(\)/);
+});
+
+test("La réduction des mouvements et son activation volontaire sont explicites", () => {
+  const component = current("src/WaterBackdrop.tsx"), css = current("src/localDesign.css");
+  assert.match(component, /prefers-reduced-motion: reduce/);
+  assert.match(component, /!reduced \|\| motionRequested/);
+  assert.match(component, /!paused/);
+  assert.match(css, /animation-play-state: paused !important/);
+});

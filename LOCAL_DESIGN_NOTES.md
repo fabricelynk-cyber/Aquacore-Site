@@ -1,5 +1,35 @@
 # Essai local — accueil et navigation
 
+## Proposition 2 — demande du 4 décembre
+
+Le premier essai est jugé trop classique, uniforme et statique par Fabrice.
+Nouvelle composition : bandeau flottant à tracés aquatiques, fond bleu plus
+nuancé et trajectoires d'eau décoratives autour du contenu d'accueil. Les
+textes, le logo et son animation originale sont conservés.
+
+Thèse du mouvement : la circulation lente de traits sur les lignes d'eau
+porte le caractère aquatique du site ; ni faux graphique ni donnée réelle.
+Pas de mouvement des textes. Les survols des contrôles rendent leur rôle
+lisible, sans déplacer leur cible. Trois groupes SVG et des transitions CSS,
+aucune dépendance ou boucle JavaScript supplémentaire de dessin. Arrêt des
+nouveaux mouvements hors écran, onglet masqué et bouton pause. La préférence
+de réduction rend le décor fixe par défaut ; une activation volontaire garde
+uniquement un tracé lent, sans déplacement des groupes SVG. La pause fige
+le mouvement à sa position courante, sans retour au début. Le comportement
+préexistant du logo reste volontairement intact.
+
+Contrôles du second essai : dix tests de non-régression et compilation
+TypeScript/Vite réussis. Rendus ordinateur 1440 × 900 et téléphone 390 × 844,
+320 × 844 vérifiés sans débordement horizontal. Activation volontaire,
+pause sans saut, reprise et arrêt hors de l'accueil contrôlés dans le navigateur.
+Deux captures du survol du CTA (normal / réduction) comportent neuf images
+chacune, sans signal du détecteur. L'outil ne capture pas les boucles infinies :
+ces captures ne certifient donc ni la fluidité du décor continu ni un débit
+d'images sur téléphone physique.
+
+Les sections suivantes conservent leur contenu et leur structure. Le fond
+global décoratif est adapté dans la seule prévisualisation locale.
+
 Autorisation de Fabrice : commencer par l'accueil et la navigation, dans une
 copie séparée. Base d629d3c, identique aux actifs officiels contrôlés lors de
 l'audit du 3 décembre 2026. Aucune publication autorisée.

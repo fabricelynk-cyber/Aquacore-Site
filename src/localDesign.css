@@ -214,3 +214,117 @@ body:has(.local-design-preview) { min-width: 0; }
   .local-design-preview .topbar .button { padding-inline: 6px; font-size: 12px; }
   .local-design-preview .mobile-nav summary { font-size: 12px; }
 }
+
+/* Proposition 2 : lignes d'eau et bandeau flottant, sans changer l'identité. */
+body:has(.local-design-preview) {
+  background:
+    radial-gradient(ellipse at 82% 1%, #123e53 0, transparent 31rem),
+    radial-gradient(ellipse at 8% 10%, #123647 0, transparent 42rem),
+    linear-gradient(160deg, #082337, #061725 65%, #04111d);
+}
+body:has(.local-design-preview)::before { display: none; }
+.local-design-preview .topbar {
+  top: 12px;
+  margin-top: 20px;
+  border: 1px solid #31566b;
+  border-radius: 22px;
+  background: linear-gradient(115deg, #103449, #071c2b 67%, #103043);
+}
+.local-design-preview .header-waterline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: #82dcf5;
+  stroke-width: 1;
+  opacity: .16;
+  clip-path: inset(0 round 22px);
+}
+.local-design-preview .topbar > :not(.header-waterline) { z-index: 1; }
+.local-design-preview .nav a { transition: color 180ms ease; }
+.local-design-preview .nav a::after {
+  bottom: 1px;
+  height: 3px;
+  background: #89dff9;
+  transition: transform 280ms cubic-bezier(.16, 1, .3, 1);
+}
+.local-design-preview .preview-demo {
+  background: #77dcfa;
+  border-radius: 14px;
+}
+.local-design-preview .hero .preview-demo svg { transition: transform 220ms ease; }
+.local-design-preview :is(.topbar, .hero) .button:hover { transform: none; }
+.local-design-preview .hero .preview-demo:hover svg { transform: translateX(4px); }
+.local-design-preview .hero {
+  isolation: isolate;
+  padding-bottom: 88px;
+}
+.local-design-preview .hero-copy,
+.local-design-preview .hero-overview { position: relative; z-index: 1; }
+.local-design-preview .hero-overview {
+  background: linear-gradient(150deg, #143b4e, #0b2639 70%);
+  border-color: #3a6173;
+  border-radius: 16px 40px 16px 16px;
+  transition: border-color 250ms ease;
+}
+.local-design-preview .hero-overview:hover { border-color: #72b5c9; }
+.local-design-preview .overview-item > svg { transition: color 220ms ease, transform 220ms ease; }
+.local-design-preview .overview-item:hover > svg { color: #b6edfc; transform: translateX(3px); }
+.local-design-preview .water-backdrop {
+  position: absolute;
+  z-index: 0;
+  inset: -76px -180px -20px;
+  overflow: clip;
+  color: #73c9e6;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, #0002, #0008 40%, #000 78%);
+}
+.local-design-preview .water-backdrop svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.local-design-preview .water-lanes { opacity: .32; animation: water-current 14s ease-in-out infinite alternate; }
+.local-design-preview .water-rings { stroke-width: 1; opacity: .21; animation: water-current 18s ease-in-out infinite alternate-reverse; }
+.local-design-preview .water-traces { stroke: #a4e7fd; opacity: .66; animation: water-travel 12s linear infinite; }
+.local-design-preview .water-traces path + path { stroke: #d3b570; opacity: .6; }
+.local-design-preview .water-backdrop :is(.water-lanes, .water-rings, .water-traces) { animation-play-state: paused; }
+.local-design-preview .water-backdrop[data-water-running="true"] :is(.water-lanes, .water-rings, .water-traces) { animation-play-state: running; }
+.local-design-preview .water-motion-toggle {
+  position: absolute;
+  right: 0;
+  top: 20px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid #35566a;
+  border-radius: 9px;
+  background: #0b2536;
+  color: #c9e3ef;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.local-design-preview .water-motion-toggle:hover { background: #173a4d; }
+.local-design-preview .water-motion-toggle:focus-visible { outline: 3px solid #a4e7fd; outline-offset: 4px; }
+.local-design-preview .water-motion-toggle:disabled { cursor: default; opacity: .85; }
+@keyframes water-current { from { transform: translate(0, -6px); } to { transform: translate(-16px, 12px); } }
+@keyframes water-travel { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -820; } }
+
+@media (max-width: 720px) {
+  .local-design-preview .topbar { top: 8px; margin-top: 12px; border-radius: 18px; }
+  .local-design-preview .header-waterline { clip-path: inset(0 round 18px); opacity: .12; }
+  .local-design-preview .hero { padding-bottom: 64px; }
+  .local-design-preview .water-backdrop { inset: -40px -100px -10px; opacity: .72; }
+  .local-design-preview .hero-overview { border-radius: 16px 32px 16px 16px; }
+  .local-design-preview .water-motion-toggle { top: auto; min-height: 44px; bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .local-design-preview .water-backdrop :is(.water-lanes, .water-rings) { animation: none !important; }
+  .local-design-preview .water-backdrop .water-traces { animation: water-travel 18s linear infinite !important; animation-play-state: paused !important; opacity: .5; }
+  /* Only an explicit user choice enables this gentler reduced-motion variant. */
+  .local-design-preview .water-backdrop[data-water-running="true"] .water-traces { animation-play-state: running !important; }
+  .local-design-preview .hero .preview-demo:hover svg,
+  .local-design-preview .overview-item:hover > svg { transform: none; }
+}

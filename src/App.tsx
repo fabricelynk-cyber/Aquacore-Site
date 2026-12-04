@@ -18,6 +18,7 @@ import {
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent } from "react";
 import aquaCoreSymbol from "./assets/aquacore-symbol-web.png";
 import aquaCoreWordmark from "./assets/aquacore-wordmark.png";
+import WaterBackdrop from "./WaterBackdrop";
 
 const highlights = [
   {
@@ -689,6 +690,11 @@ export default function App() {
       <div className="ambient ambient-right" />
 
       <header className="topbar">
+        <svg className="header-waterline" viewBox="0 0 1600 140" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M-100 120 C240 -90 460 180 840 88 S1370 -70 1700 68" />
+          <path d="M-100 138 C240 -72 460 198 840 106 S1370 -52 1700 86" />
+          <path d="M-100 156 C240 -54 460 216 840 124 S1370 -34 1700 104" />
+        </svg>
         <a
           className="brand brand-hero-signature"
           href="#hero"
@@ -823,6 +829,7 @@ export default function App() {
             </div>
             <p className="overview-scope"><Building2 size={18} aria-hidden="true" />Site unique, régie, délégataire ou réseau multisite</p>
           </aside>
+          <WaterBackdrop />
         </section>
 
         <section className="premium-band section-reveal" data-reveal style={revealStyle(1)}>
