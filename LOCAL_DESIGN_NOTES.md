@@ -28,6 +28,13 @@ sur le document défilé en mode normal ; ils ne sont pas un contrôle isolé
 du seul fondu. Les modes réduits ont0 signal. Aucune certification de fluidité
 n'est déduite de ces captures incluant le défilement et les effets préexistants.
 
+Revue indépendante : fonctionnement et place réservée convaincants, mais
+fondu insuffisamment échantillonné, disposition « recapture ». L'essai ciblant
+le seul bandeau est refusé par l'outil : une animation commence après sa phase
+de préparation (mise à jour par IntersectionObserver). Aucun produit modifié
+pour contourner cette limite ; contrôle fin du fondu non validé, pas de
+revendication de fluidité. Les vérifications fonctionnelles restent acquises.
+
 ## Proposition 3 — espaces et continuité de la page, 4 décembre
 
 Fabrice valide une nouvelle proposition locale après avoir signalé le vide à
