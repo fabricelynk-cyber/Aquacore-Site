@@ -39,3 +39,22 @@ Après chaque modification validée de la vitrine, lancer `PUBLIER_SITE_OFFICIEL
 4. vérifie que `aquacorecontrol.fr` sert bien le JavaScript de la nouvelle version.
 
 Une publication n'est considérée terminée qu'après cette dernière vérification.
+
+## Version validée du 4 décembre 2026
+
+L'accueil, la navigation et les décors aquatiques validés sont intégrés au dépôt
+principal. Les tests de préservation du contenu, du logo, du formulaire et du
+relais de démonstration sont exécutés avant publication. La mention de capacités
+complémentaires reste générale : ne pas dévoiler de nouveaux modules ou usages
+sans accord explicite. Les contenus légaux et les sections après accueil sont
+conservés.
+
+Le lanceur exige un état Git suivi propre et une identité SSH déjà approuvée.
+Il refuse une API locale fournie dans l'environnement de publication. La
+préparation distante et la bascule prennent le verrou commun des releases ;
+seul `site-current` change, sans redémarrage/rechargement de Nginx ou de l'API.
+L'ancien dossier reste disponible et un échec du contrôle public déclenche un
+repli contrôlé. Les empreintes JS/CSS publiques sont comparées au build local.
+Vérifier ensuite le rendu bureau/mobile, les liens, le sitemap et robots,
+puis consigner la publication dans le projet AquaCore WEB app et actualiser
+le kit de reprise. Aucun secret ni fichier `.env` ne doit être publié.
