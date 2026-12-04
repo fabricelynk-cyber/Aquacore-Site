@@ -65,7 +65,7 @@ mv -Tf '__RELEASE__.next' /var/www/aquacore/site-current
 readlink -f /var/www/aquacore/site-current
 '@
     $remoteCommand = $remoteCommand.Replace('__PREVIOUS__', $previousRelease).Replace('__RELEASE__', $remoteRelease).Replace('__STAGING__', $remoteStaging)
-    $remoteCommand.Replace("`r", '') | & ssh @sshOptions $server 'sudo /usr/local/sbin/aquacore-with-release-lock bash -s'
+    $remoteCommand.Replace("`r", '') | & ssh @sshOptions $server 'tr -d ''\r'' | sudo /usr/local/sbin/aquacore-with-release-lock bash -s'
     if ($LASTEXITCODE -ne 0) {
         throw "La bascule officielle a échoué. Vérifiez le VPS avant toute nouvelle tentative."
     }
@@ -92,7 +92,7 @@ readlink -f /var/www/aquacore/site-current
     } catch {
         $verificationFailure = $_
         $rollback = "set -eu; test `"`$(readlink -f /var/www/aquacore/site-current)`" = '$remoteRelease'; test -s '$previousRelease/index.html'; ln -s '$previousRelease' '$remoteRelease.rollback'; mv -Tf '$remoteRelease.rollback' /var/www/aquacore/site-current"
-        $rollback | & ssh @sshOptions $server 'sudo /usr/local/sbin/aquacore-with-release-lock bash -s'
+        $rollback | & ssh @sshOptions $server 'tr -d ''\r'' | sudo /usr/local/sbin/aquacore-with-release-lock bash -s'
         if ($LASTEXITCODE -ne 0) { throw "Échec de vérification ET de repli : contrôler immédiatement la vitrine. $verificationFailure" }
         throw "Ancienne vitrine rétablie après échec de vérification : $verificationFailure"
     }
