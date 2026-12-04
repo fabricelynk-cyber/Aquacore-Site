@@ -86,3 +86,14 @@ test("Le relais masqué est ignoré au clavier ; le focus maintient son affichag
   assert.match(css, /\.demo-relay\[data-demo-visible="false"\]/);
   assert.match(css, /pointer-events: none/);
 });
+
+test("Le fondu est progressif et conserve une variante réduite sans mouvement spatial", () => {
+  const css = readFileSync("src/localDesign.css", "utf8");
+  const relayCss = css.slice(css.indexOf("/* Proposition 4"));
+  assert.match(relayCss, /opacity 650ms cubic-bezier/);
+  assert.match(relayCss, /opacity 400ms ease-in-out/);
+  assert.match(relayCss, /prefers-reduced-motion: reduce/);
+  assert.match(relayCss, /opacity 350ms ease-in-out, visibility 0s !important/);
+  assert.match(relayCss, /opacity 250ms ease-in-out, visibility 0s 250ms !important/);
+  assert.doesNotMatch(relayCss, /transform:|filter:|animation:/);
+});

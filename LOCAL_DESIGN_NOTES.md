@@ -1,5 +1,22 @@
 # Essai local — accueil et navigation
 
+## Proposition 5 — fondu réellement progressif, 4 décembre
+
+Fabrice juge l'apparition trop brutale. Cause confirmée dans le navigateur :
+la règle générale de réduction des mouvements forçait aussi le fondu d'opacité
+à0,01 ms. CSS uniquement : entrée650 ms et sortie400 ms ; variante réduite
+350/250 ms sans translation, zoom ou déplacement de contrôle. Les règles
+globales de réduction restent actives pour tout le reste de la page.
+
+Dix-huit tests et compilation réussis. Styles calculés de la variante réduite
+contrôlés :0,35 s en apparition et0,25 s en disparition, au lieu de0,00001 s.
+Le lien visible commence effectivement à opacité0 puis devient opaque ; au
+retour il est encore opaque au début du fondu et se masque ensuite. Aucun
+changement du hook de relais, du focus, des destinations ou des fonctions.
+Les captures de cette révision sont isolées dans `relay-soft`, distinctes des
+preuves historiques. Les mouvements de document dus aux ancres et la fixation
+sticky du bandeau ne doivent pas être imputés à ce fondu d'opacité.
+
 ## Proposition 4 — relais de démonstration, 4 décembre
 
 Demande validée par Fabrice : ne pas afficher deux appels à la démonstration
