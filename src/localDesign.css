@@ -415,3 +415,16 @@ body:has(.local-design-preview)::before { display: none; }
     opacity: .18;
   }
 }
+
+/* Proposition 4 : un relais discret, avec un emplacement toujours réservé. */
+.local-design-preview .topbar .demo-relay {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 180ms ease-out, visibility 0s;
+}
+.local-design-preview .topbar .demo-relay[data-demo-visible="false"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 140ms ease-out, visibility 0s 140ms;
+}

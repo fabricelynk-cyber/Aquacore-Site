@@ -19,6 +19,7 @@ import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type M
 import aquaCoreSymbol from "./assets/aquacore-symbol-web.png";
 import aquaCoreWordmark from "./assets/aquacore-wordmark.png";
 import WaterBackdrop from "./WaterBackdrop";
+import { useDemoRelay } from "./useDemoRelay";
 
 const highlights = [
   {
@@ -568,6 +569,11 @@ export default function App() {
   const [legalPanel, setLegalPanel] = useState<"mentions" | "privacy" | null>(null);
   const legalDialogRef = useRef<HTMLDivElement | null>(null);
   const mobileNavRef = useRef<HTMLDetailsElement | null>(null);
+  const heroDemoRef = useRef<HTMLAnchorElement | null>(null);
+  const topbarRef = useRef<HTMLElement | null>(null);
+  const [headerDemoFocused, setHeaderDemoFocused] = useState(false);
+  const headerDemoNeeded = useDemoRelay(heroDemoRef, topbarRef);
+  const headerDemoVisible = headerDemoNeeded || headerDemoFocused;
   const previousFocusedElementRef = useRef<HTMLElement | null>(null);
   const contactFieldDescription = contactError
     ? "contact-channel-hint contact-channel-error"
@@ -689,7 +695,7 @@ export default function App() {
       <div className="ambient ambient-left" />
       <div className="ambient ambient-right" />
 
-      <header className="topbar">
+      <header className="topbar" ref={topbarRef}>
         <svg className="header-waterline" viewBox="0 0 1600 140" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <path d="M-100 120 C240 -90 460 180 840 88 S1370 -70 1700 68" />
           <path d="M-100 138 C240 -72 460 198 840 106 S1370 -52 1700 86" />
@@ -756,7 +762,16 @@ export default function App() {
         </details>
 
         <div className="topbar-actions">
-          <a className="button preview-demo" href="#contact" aria-label="Demander une démonstration">
+          <a
+            className="button preview-demo demo-relay"
+            href="#contact"
+            aria-label="Demander une démonstration"
+            data-demo-visible={headerDemoVisible}
+            aria-hidden={!headerDemoVisible || undefined}
+            tabIndex={headerDemoVisible ? 0 : -1}
+            onFocus={() => setHeaderDemoFocused(true)}
+            onBlur={() => setHeaderDemoFocused(false)}
+          >
             <span className="demo-label-wide">Demander une démo</span>
             <span className="demo-label-compact">Une démo</span>
           </a>
@@ -783,7 +798,7 @@ export default function App() {
             </p>
 
             <div className="hero-actions">
-              <a className="button preview-demo" href="#contact">
+              <a className="button preview-demo" href="#contact" ref={heroDemoRef}>
                 Demander une démonstration
                 <ArrowRight size={18} />
               </a>

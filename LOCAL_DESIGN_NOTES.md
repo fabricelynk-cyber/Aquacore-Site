@@ -1,5 +1,33 @@
 # Essai local — accueil et navigation
 
+## Proposition 4 — relais de démonstration, 4 décembre
+
+Demande validée par Fabrice : ne pas afficher deux appels à la démonstration
+simultanément dans l'accueil. Le lien du bandeau prend le relais lorsque le
+bouton principal n'est plus suffisamment visible (moins de moitié), y compris
+s'il est caché sous l'en-tête ou sous le bas d'un petit écran. Son emplacement
+reste réservé pour éviter tout déplacement de navigation. Fondu180/140 ms,
+réduction des mouvements conservée. Le lien masqué ne prend ni clic ni Tab.
+
+Un lien déjà sélectionné au clavier reste visible jusqu'au départ du focus.
+IntersectionObserver et ResizeObserver s'adaptent au bandeau et au format ;
+nettoyage au démontage, sans écoute du défilement. En absence de support, le
+lien du bandeau reste disponible. Aucun nouveau libellé, destination, traitement
+du formulaire ou fonction métier.
+
+Dix-sept tests réussis, dont quatre tests exécutant le hook avec observateurs
+contrôlés, puis compilation TypeScript/Vite. Recette réelle : masquage en haut,
+apparition au défilement, retour et protection du focus ; bureau1440 × 900 et
+mobile390 × 844. Hauteur du bandeau102 px et position de navigation397,5 px
+inchangées entre les deux états bureau ; hauteur mobile149,6 px inchangée.
+Lien menant bien au contact sous le bandeau, sans soumettre le formulaire.
+
+Quatre captures de neuf images montrent l'apparition et le retour, normalement
+et avec réduction. La navigation d'ancre déclenche32/34 signaux start-jump
+sur le document défilé en mode normal ; ils ne sont pas un contrôle isolé
+du seul fondu. Les modes réduits ont0 signal. Aucune certification de fluidité
+n'est déduite de ces captures incluant le défilement et les effets préexistants.
+
 ## Proposition 3 — espaces et continuité de la page, 4 décembre
 
 Fabrice valide une nouvelle proposition locale après avoir signalé le vide à
