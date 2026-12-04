@@ -843,7 +843,7 @@ export default function App() {
                 </div>
               </div>
             </div>
-            <p className="overview-scope"><Building2 size={18} aria-hidden="true" />Site unique, régie, délégataire ou réseau multisite</p>
+            <p className="overview-scope"><Building2 size={24} aria-hidden="true" />Site unique, régie, délégataire ou réseau multisite</p>
           </aside>
           <WaterBackdrop />
         </section>

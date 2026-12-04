@@ -48,6 +48,14 @@ test("L'accueil précise l'évolutivité sans dévoiler ni modifier le catalogue
   for (const text of ["occupation, activité, fluides,", "recettes, ressources humaines, budget et agenda", "pour un établissement comme pour un réseau de sites."])
     assert.ok(after.includes(text), text);
 });
+
+test("Le périmètre de la carte partage la taille d'icône et la typographie des rubriques", () => {
+  const css = current("src/localDesign.css");
+  assert.match(after, /className="overview-scope"><Building2 size=\{24\}/);
+  assert.match(css, /:is\(\.overview-item, \.overview-scope\) > svg/);
+  assert.match(css, /:is\(\.overview-item h3, \.overview-scope\) \{[^}]*font-size: 16px;[^}]*font-weight: 600;/);
+  assert.match(css, /\.overview-scope \{[^}]*gap: 16px;/);
+});
 test("Les styles de l'essai ne changent pas les éléments internes du logo", () => {
   const css = current("src/localDesign.css");
   assert.ok(css.includes(".local-design-preview"));

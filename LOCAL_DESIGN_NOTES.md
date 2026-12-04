@@ -1,5 +1,14 @@
 # Essai local — accueil et navigation
 
+## Proposition 7 — cohérence du dernier repère, 4 décembre
+
+La ligne « Site unique, régie, délégataire ou réseau multisite » reprend
+désormais l'icône24 px et les styles partagés des rubriques voisines :
+texte16 px, graisse600, couleur, interligne et écart16 px identiques.
+Contenu et animations inchangés.20 tests et compilation réussis ; rendu bureau
+1440 px et mobile390 px vu, absence de débordement vérifiée aussi à320 px.
+Retouche strictement locale, sans publication ni impact documentaire client.
+
 ## Proposition 6 — capacités étendues sans divulgation, 4 décembre
 
 Fabrice demande de signaler l'étendue possible de l'application, puis précise
