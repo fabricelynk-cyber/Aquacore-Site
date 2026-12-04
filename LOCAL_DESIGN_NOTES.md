@@ -1,5 +1,13 @@
 # Essai local — accueil et navigation
 
+## État actuel — publié le 4 décembre 2026
+
+Les propositions validées ci-dessous sont publiées, après accord explicite,
+dans la release df9830d-20261204123922. Les anciennes mentions « non publié »
+décrivent les étapes de conception, pas l'état courant. Source officielle :
+ce dépôt/main ; compte rendu et reprise dans le projet AquaCore WEB app,
+`docs/coordination/PUBLICATION_VITRINE_2026-12-04.md`.
+
 ## Proposition 7 — cohérence du dernier repère, 4 décembre
 
 La ligne « Site unique, régie, délégataire ou réseau multisite » reprend
