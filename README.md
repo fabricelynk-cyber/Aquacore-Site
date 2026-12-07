@@ -61,12 +61,15 @@ le kit de reprise. Aucun secret ni fichier `.env` ne doit être publié.
 
 ## Complément éditorial du 7 décembre 2026
 
-L'accueil met en avant les imports multi-prestataires compatibles, la mémorisation
+Une section ajoutée sous l'accueil met en avant les imports multi-prestataires compatibles, la mémorisation
 des correspondances de fréquentation et la préparation de bilans PDF/PowerPoint
 sur la période choisie. Ne pas promettre une connexion universelle aux logiciels
 ou un délai de génération garanti. Le périmètre métier antérieur reste explicite ;
 toutes les sections après accueil, le formulaire, le logo et les animations sont
-préservés. Les explications ajoutées utilisent 20 px sur ordinateur et 18 px sur
+préservés. Après correction demandée par Fabrice, l'accueil antérieur et tous
+ses styles sont strictement identiques à la révision 99f52b2 : aucun remplacement
+du titre, de l'introduction ou de leur présentation. Les explications ajoutées
+utilisent 20 px sur ordinateur et 18 px sur
 petit écran, sans texte important en note miniature.
 
 Contrôle avant publication :
