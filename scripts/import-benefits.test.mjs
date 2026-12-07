@@ -10,10 +10,14 @@ test("Les imports multi-prestataires et le gain de temps sont ajoutés sous l'ac
     assert.ok(top.includes(text),text);
   assert.doesNotMatch(top,/quelques secondes|tous les prestataires|connexion automatique|sans configuration/i);
 });
-test("Le message principal n'est pas réduit à une note et reste lisible sur mobile",()=>{
-  assert.match(css,/\.local-design-preview \.hero-workflow \.workflow-benefit\s*\{[^}]*font-size: clamp\(20px, 1.8vw, 23px\)/);
-  assert.match(css,/\.local-design-preview \.hero-workflow p\s*\{[^}]*font-size: 20px/);
-  assert.match(css,/\.local-design-preview \.hero-workflow p\s*\{ font-size: 18px/);
+test("Le nouveau texte partage la taille des paragraphes existants, sans agrandissement isolé",()=>{
+  assert.match(css,/\.local-design-preview \.hero-workflow p\s*\{[^}]*font-size: 16px/);
+  for(const name of ['workflow-benefit','workflow-conclusion']) {
+    const block=css.match(new RegExp(`\\.local-design-preview \\.hero-workflow \\.${name}\\s*\\{([^}]*)\\}`));
+    assert.ok(block,name);
+    assert.doesNotMatch(block[1],/font-size:/);
+  }
+  assert.match(css,/\.local-design-preview \.hero-text\s*\{[^}]*font-size: 16px/);
 });
 test("Hors section ajoutée, tout le contenu et tous les styles existants restent strictement identiques",()=>{
   const baseline=path=>execFileSync('git',['show',`99f52b2:${path}`],{encoding:'utf8'}).replace(/\r\n/g,'\n');

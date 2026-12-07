@@ -69,8 +69,9 @@ toutes les sections après accueil, le formulaire, le logo et les animations son
 préservés. Après correction demandée par Fabrice, l'accueil antérieur et tous
 ses styles sont strictement identiques à la révision 99f52b2 : aucun remplacement
 du titre, de l'introduction ou de leur présentation. Les explications ajoutées
-utilisent 20 px sur ordinateur et 18 px sur
-petit écran, sans texte important en note miniature.
+utilisent finalement 16 px sur ordinateur et mobile, comme les paragraphes
+existants, à la demande de Fabrice. Emphase par la graisse uniquement, pas de
+taille isolée plus grande pour les conclusions. Titres hiérarchisés conservés.
 
 Contrôle avant publication :
 `node --test scripts/local-design.test.mjs scripts/demo-relay.test.mjs scripts/import-benefits.test.mjs`.
