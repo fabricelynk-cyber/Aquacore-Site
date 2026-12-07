@@ -18,7 +18,7 @@ try {
     if ($env:VITE_AQUACORE_API_URL -and $env:VITE_AQUACORE_API_URL.TrimEnd('/') -ne 'https://app.aquacorecontrol.fr') {
         throw "La destination API de ce processus n'est pas celle de production."
     }
-    & node --test scripts/local-design.test.mjs scripts/demo-relay.test.mjs
+    & node --test scripts/local-design.test.mjs scripts/demo-relay.test.mjs scripts/import-benefits.test.mjs
     if ($LASTEXITCODE -ne 0) { throw "Les tests de la vitrine ont échoué." }
     # La publication officielle part toujours d'un build propre et validé.
     & npm run build

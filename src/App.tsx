@@ -786,16 +786,21 @@ export default function App() {
         <section className="hero section" id="hero">
           <div className="hero-copy">
             <h1>
-              Pilotez l'exploitation de vos équipements aquatiques.
+              Vos données viennent de plusieurs outils. Votre pilotage reste simple.
             </h1>
 
-            <p className="hero-lead">Des décisions comparables, du terrain à l'arbitrage.</p>
+            <p className="hero-lead">
+              Saisissez vos données ou importez les exports de vos différents prestataires :
+              AquaCoreControl les organise et les transforme en indicateurs clairs,
+              directement exploitables.
+            </p>
 
+            <p className="hero-benefit">
+              Moins de ressaisies, moins de tableaux à reconstruire, moins de calculs à refaire.
+            </p>
             <p className="hero-text">
-              AquaCoreControl est le logiciel de pilotage qui réunit occupation, activité, fluides,
-              recettes, ressources humaines, budget et agenda dans un même environnement.
-              Son périmètre peut s'étendre grâce à des fonctionnalités complémentaires adaptées
-              à votre organisation, pour un établissement comme pour un réseau de sites.
+              Vos indicateurs sont actualisés à partir des données enregistrées, pour suivre
+              votre établissement ou disposer d'une vision consolidée de plusieurs sites.
             </p>
 
             <div className="hero-actions">
@@ -812,7 +817,8 @@ export default function App() {
             <div className="hero-signature">
               <span className="hero-signature-label">Un outil de direction</span>
               <p>
-                Un cockpit métier pour relier les équipes, les usages et les décisions.
+                Des décisions comparables, du terrain à l'arbitrage. Un cockpit métier pour
+                relier les équipes, les usages et les décisions.
               </p>
             </div>
           </div>
@@ -846,6 +852,42 @@ export default function App() {
             <p className="overview-scope"><Building2 size={24} aria-hidden="true" />Site unique, régie, délégataire ou réseau multisite</p>
           </aside>
           <WaterBackdrop />
+        </section>
+
+        <section className="section hero-workflow" aria-label="Importer vos données et préparer vos bilans">
+          <div>
+            <h2>Conservez vos outils.</h2>
+            <p>
+              À partir de fichiers <strong>Excel ou CSV compatibles</strong>, réunissez vos
+              informations dans un même environnement, sans remplacer les logiciels qui les produisent.
+            </p>
+            <p>
+              Pour la fréquentation, <strong>les correspondances de libellés peuvent être mémorisées</strong>{" "}
+              afin de faciliter les imports suivants et de limiter les traitements répétitifs.
+            </p>
+          </div>
+          <div>
+            <h2>Un bilan à préparer pour votre direction ?</h2>
+            <p>
+              Choisissez la période à présenter et préparez, <strong>en quelques clics, un
+              rapport d'activité structuré en PDF ou PowerPoint</strong>, réunissant vos résultats
+              et vos graphiques.
+            </p>
+            <p>
+              Vous gagnez du temps sur les regroupements et la mise en forme, sans repartir
+              d'un document vide à chaque présentation.
+            </p>
+          </div>
+          <p className="workflow-conclusion">
+            Simplifiez l'exploitation de vos données. Consacrez davantage de temps au pilotage
+            de vos équipements aquatiques.
+          </p>
+          <p className="workflow-scope">
+            AquaCoreControl est le logiciel de pilotage qui réunit occupation, activité, fluides,
+            recettes, ressources humaines, budget et agenda dans un même environnement.
+            Son périmètre peut s'étendre grâce à des fonctionnalités complémentaires adaptées
+            à votre organisation, pour un établissement comme pour un réseau de sites.
+          </p>
         </section>
 
         <section className="premium-band section-reveal" data-reveal style={revealStyle(1)}>

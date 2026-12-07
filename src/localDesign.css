@@ -109,7 +109,7 @@ body:has(.local-design-preview) { min-width: 0; }
   max-width: 58ch;
   margin: 20px 0 0;
   color: #c7dfed;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.7;
 }
 .local-design-preview .hero-actions { align-items: center; gap: 12px 24px; margin-top: 28px; }
@@ -201,7 +201,7 @@ body:has(.local-design-preview) { min-width: 0; }
   .local-design-preview .hero { width: calc(100% - 40px); gap: 32px; padding-block: 32px 48px; }
   .local-design-preview .hero h1 { max-width: 19ch; font-size: clamp(34px, 8.8vw, 44px); }
   .local-design-preview .hero-lead { margin-top: 18px; font-size: 20px; line-height: 1.4; }
-  .local-design-preview .hero-text { margin-top: 16px; font-size: 16px; line-height: 1.65; }
+  .local-design-preview .hero-text { margin-top: 16px; font-size: 18px; line-height: 1.65; }
   .local-design-preview .hero-actions { align-items: stretch; gap: 8px; margin-top: 24px; }
   .local-design-preview .hero-actions .button { width: 100%; padding-inline: 12px; font-size: 14px; }
   .local-design-preview .preview-discover { width: 100%; min-height: 44px; }
@@ -415,6 +415,60 @@ body:has(.local-design-preview)::before { display: none; }
 }
 
 /* Proposition 4 : un relais discret, avec un emplacement toujours réservé. */
+/* Copy emphasis only: retain the existing visual system and motion. */
+.local-design-preview .hero-benefit {
+  max-width: 46ch;
+  margin: 24px 0 0;
+  color: #f0f9ff;
+  font-size: clamp(20px, 1.8vw, 23px);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.local-design-preview .hero-workflow {
+  width: min(calc(100% - 64px), 1180px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 64px;
+  padding-block: 0 56px;
+}
+.local-design-preview .hero-workflow h2 {
+  margin: 0 0 20px;
+  color: #f0f9ff;
+  font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(28px, 2.6vw, 36px);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.local-design-preview .hero-workflow p {
+  margin: 0 0 18px;
+  max-width: 60ch;
+  color: #c7dfed;
+  font-size: 20px;
+  line-height: 1.65;
+}
+.local-design-preview .hero-workflow strong { color: #f0f9ff; font-weight: 700; }
+.local-design-preview .hero-workflow .workflow-scope {
+  grid-column: 1 / -1;
+  max-width: 90ch;
+  margin: 0;
+}
+.local-design-preview .hero-workflow .workflow-conclusion {
+  grid-column: 1 / -1;
+  max-width: 75ch;
+  margin: 0;
+  font-size: 21px;
+  font-weight: 600;
+  color: #bce7fa;
+}
+@media (max-width: 900px) {
+  .local-design-preview .hero-workflow { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+@media (max-width: 720px) {
+  .local-design-preview .hero-workflow { width: calc(100% - 40px); padding-bottom: 40px; }
+  .local-design-preview .hero-workflow p { font-size: 18px; }
+  .local-design-preview .hero-workflow .workflow-conclusion { font-size: 20px; }
+}
+
 .local-design-preview .topbar .demo-relay {
   opacity: 1;
   visibility: visible;
